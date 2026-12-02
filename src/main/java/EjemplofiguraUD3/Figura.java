@@ -3,6 +3,7 @@ package EjemplofiguraUD3;
 public class Figura {
     private int numLados;
     private String Color;
+    private Punto miPunto;
 
     public Figura(){
         this(0, "blanco");
@@ -39,5 +40,6 @@ public class Figura {
 
         Color = color;
     }
+
 }
 
