@@ -1,0 +1,43 @@
+package EjemplofiguraUD3;
+
+public class Figura {
+    private int numLados;
+    private String Color;
+
+    public Figura(){
+        this(0, "blanco");
+    }
+
+    public Figura(int numLados) {
+        this(numLados, "blanco");
+    }
+
+    public Figura(int numLados, String color) {
+        setNumLados(numLados);
+        setColor(color);
+    }
+
+    public int getNumLados() {
+        return numLados;
+
+    }
+
+    public void setNumLados(int numLados) {
+        if (numLados < 0) {
+            this.numLados = 0;
+        } else {
+            this.numLados = numLados;
+        }
+    }
+
+    public String getColor() {
+        return Color;
+
+    }
+
+    public void setColor(String color) {
+
+        Color = color;
+    }
+}
+
