@@ -6,6 +6,26 @@ public class Principal {
     static void main() {
         Scanner sc = new Scanner(System.in);
 
+        // Figuras
+        Figura f = new Figura(3, "rojo");
+        Figura f1 = new Figura(4, "verde");
+        Figura f2 = new Figura(7, "azul");
+
+        System.out.print("Elige una opción (1, 2 o 3): ");
+
+        // Menú
+        switch (sc.nextInt()) {
+            case 1:
+                System.out.println(f + " " + f.getNumLados() + " lados");
+                break;
+            case 2:
+                System.out.println(f1 + " " + f1.getNumLados() + " lados");
+                break;
+            default:
+                System.out.println(f2);
+        }
+       /* Scanner sc = new Scanner(System.in);
+
         // Pedir datos de la figura 1
         System.out.println("Figura 1");
         System.out.print("Número de lados: ");
@@ -38,7 +58,7 @@ public class Principal {
             System.out.println("Las figuras tienen el mismo número de lados.");
         } else {
             System.out.println("Las figuras tienen distinto número de lados.");
-        }*/
+        }
         try {
             Figura principal = new Figura(3, "rojo");
             Figura secundaria = null;
@@ -48,7 +68,7 @@ public class Principal {
             System.out.println("Secundaria: " + secundaria.getColor());
         } catch (Exception e) {
             System.out.println("secundaria no tiene color");
-        }
+        }*/
 
 
        /* f1.setColor("");
@@ -58,5 +78,5 @@ public class Principal {
         System.out.println("DESPUES (NUMERO):" + f1.getNumLados());
         Punto p = new Punto();*/
 
+        }
     }
-}
