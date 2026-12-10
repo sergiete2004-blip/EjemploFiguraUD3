@@ -11,6 +11,7 @@ public class Principal {
         Figura f1 = new Figura(4, "verde");
         Figura f2 = new Figura(7, "azul");
 
+
         System.out.print("Elige una opción (1, 2 o 3): ");
 
         // Menú

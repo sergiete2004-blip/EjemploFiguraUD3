@@ -2,34 +2,28 @@ package EjemploPelea;
 
 public class Principal {
     static void main() {
-        Arma a1 = new Arma("Hacha macabara", 80, 10);
-        System.out.println(a1);
-
-        Personaje piesSucios = new Personaje("Pies Sucios", 20, 5, 3, a1);
-        System.out.println(piesSucios);
-        Personaje enemigo1 = new Personaje("Goblin basico", 20, 3, 1, null);
+        Arma a1 = new Arma("Hacha", 20, 80);
+        Personaje guerrero = new Personaje("PiesGuarros", 120, 20, 8, a1);
+        Personaje murcielago = new Personaje("Murcielago", 140, 40, 4, null);
 
         do {
+            System.out.println("enemigo ANTES del ataque: " + murcielago);
+            System.out.println("personaje :" + guerrero);
+            guerrero.Pegar(murcielago);
 
-        System.out.println("Enemigo ANTES DE PEGARLE DURAMENTE:" + enemigo1);
-        piesSucios.pegar(enemigo1);
-        System.out.println("enemigo DESPUES:" + enemigo1);
+            if (murcielago.isVivo()){
+                murcielago.Pegar(guerrero);
+                System.out.println("enemigo DESPUES del ataque: " + murcielago);
+            }
 
-        if (enemigo1.isVivo()){
-            System.out.println("Heroe ANTES DE PEGARLE DURAMENTE:" + piesSucios);
+        } while(guerrero.isVivo() && murcielago.isVivo());
 
-            //CONTRATAQUE
-            enemigo1.pegar(piesSucios);
+        System.out.println("-----------------------------------");
 
-            System.out.println("Heroe DEPUES DE PEGARLE DURAMENTE:" + piesSucios);
-        }
-
-        }while (piesSucios.isVivo() && enemigo1.isVivo());
-
-        if (piesSucios.isVivo()){
-            System.out.println("Gana: " + piesSucios.getNombre());
-        }else {
-            System.out.println("Gana: " + enemigo1.getNombre());
+        if (!guerrero.isVivo()){
+            System.out.println("Has muerto");
+        } else {
+            System.out.println("Has matado al enemigo");
         }
     }
 }

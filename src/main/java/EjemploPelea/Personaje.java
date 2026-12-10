@@ -8,7 +8,6 @@ public class Personaje {
     private Arma armaPersonaje;
     private boolean vivo = true;
 
-
     public Personaje(String nombre, int vida, int fuerza, int agilidad, Arma armaPersonaje) {
         this.setNombre(nombre);
         this.setVida(vida);
@@ -17,6 +16,20 @@ public class Personaje {
         this.setArmaPersonaje(armaPersonaje);
     }
 
+    public Personaje(String nombre, int vida, int fuerza, int agilidad) {
+        this.setNombre(nombre);
+        this.setVida(vida);
+        this.setFuerza(fuerza);
+        this.setAgilidad(agilidad);
+    }
+
+    public Arma getArmaPersonaje() {
+        return armaPersonaje;
+    }
+
+    public void setArmaPersonaje(Arma armaPersonaje) {
+        this.armaPersonaje = armaPersonaje;
+    }
 
     public String getNombre() {
         return nombre;
@@ -31,14 +44,12 @@ public class Personaje {
     }
 
     public void setVida(int vida) {
-        if (vida <= 0) {
+        if (vida <= 0){
             this.vida = 0;
             this.setVivo(false);
         } else {
             this.vida = vida;
         }
-
-
     }
 
     public int getFuerza() {
@@ -65,49 +76,33 @@ public class Personaje {
         this.vivo = vivo;
     }
 
-    public Arma getArmaPersonaje() {
-        return armaPersonaje;
-    }
+    // Métodos de acción a partir de aquí
 
-    public void setArmaPersonaje(Arma armaPersonaje) {
-        this.armaPersonaje = armaPersonaje;
-    }
-
-    public void pegar(Personaje enemigo) {
-        int numero = (int) (Math.random() * 10) + 1;
+    public void Pegar(Personaje objetivo){
+        int numero = (int) (Math.random()*10)+1;
+        System.out.println("\t Está pegando: " + this.getNombre());
         int damageActual = 0;
-        int duraActual = this.armaPersonaje.getDura();
+        int duraActual = 0;
 
-        if (this.armaPersonaje !=null){
-             damageActual = (this.getFuerza() + this.armaPersonaje.getDamage());
+        if( numero <= this.getAgilidad()) { //Si pego
+            if(this.armaPersonaje != null && !this.armaPersonaje.isRota()){
+                duraActual = this.armaPersonaje.getDura();
+                damageActual = (this.getFuerza() + this.armaPersonaje.getDamage());
+                System.out.println("\tEstá pegando: " + this.getNombre() + " \timpacto de: " + damageActual);
 
-        }else{
-             damageActual = this.getFuerza();
-        }
-
-
-        if (numero <= this.getAgilidad()) {//pego
-            damageActual = (this.getFuerza() + this.armaPersonaje.getDamage());
-            duraActual --;
-            if (!this.armaPersonaje.isRota()) {
-                if (!this.armaPersonaje.isRota()) {
-                    System.out.println("\tESTA PEGANDO: " + this.getNombre() + "\tImpacto de daño:" + damageActual);
-
-                    int vidaActualEnemigo = enemigo.getVida();
-                    int vidaDespuesEnemigo = vidaActualEnemigo - damageActual;
-                    enemigo.setVida(vidaDespuesEnemigo);
-                }
-            }
-
-
-            //quitar durabilidad
-            if (this.armaPersonaje !=null){
+                //quitar durabilidad;
+                duraActual -= 10;
                 this.armaPersonaje.setDura(duraActual);
+            } else {
+                damageActual = this.getFuerza();
             }
-            damageActual = this.getFuerza();
 
-        } else {
-            System.out.println("\tEsta intentandoi pegar:  " + this.getNombre() + "casi pero no");
+            int vidaAntesObjetivo = objetivo.getVida();
+            int vidaDespuesObjetivo = vidaAntesObjetivo - damageActual;
+            objetivo.setVida(vidaDespuesObjetivo);
+
+        } else { //Si fallo
+            System.out.println("Has fallado");
         }
     }
 

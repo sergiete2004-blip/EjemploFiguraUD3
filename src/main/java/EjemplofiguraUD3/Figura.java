@@ -25,8 +25,9 @@ public class Figura {
     }
 
     public Figura(int numLados, String color) {
-        setNumLados(numLados);
-        setColor(color);
+        this.setNumLados(numLados);
+        this.setColor(color);
+        numFigura++;
     }
 
     public int getNumLados() {
@@ -66,9 +67,19 @@ public class Figura {
 
     @Override
     public String toString() {
-        return "Figura{" +
-                "numFigura=" + numFigura +
-                '}';
+        String descripcion;
+        switch (numLados) {
+            case 3:
+                descripcion = "Triángulo " + Color;
+                break;
+            case 4:
+                descripcion = "Cuadrilátero " + Color;
+                break;
+            default:
+                descripcion = "Figura de " + numLados + " lados " + Color;
+        }
+        return descripcion + " [figuras creadas: " + numFigura + "]";
     }
+
 }
 

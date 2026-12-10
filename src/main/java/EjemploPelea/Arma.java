@@ -6,11 +6,10 @@ public class Arma {
     private int damage;
     private boolean rota;
 
-    public Arma(String nombre, int dura, int damage) {
-        this.nombre = nombre;
-        this.dura = dura;
-        this.damage = damage;
-        this.rota = rota;
+    public Arma(String nombre, int damage, int dura) {
+        this.setNombre(nombre);
+        this.setDamage(damage);
+        this.setDura(dura);
         this.setRota(false);
     }
 
